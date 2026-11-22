@@ -25,7 +25,11 @@ const ITEMS={
  potion:{e:'🧪',n:'Bình máu',d:'Hồi 40 HP',price:50},
  shield:{e:'🛡️',n:'Khiên',d:'Chặn hoàn toàn đòn đánh kế tiếp của boss',price:60},
  half:{e:'💡',n:'Gợi ý 50/50',d:'Loại 2 đáp án sai, hoặc hiện nửa số chữ',price:40},
- rage:{e:'💢',n:'Thuốc cuồng nộ',d:'Đòn đúng kế tiếp gây x2 sát thương',price:70}};
+ rage:{e:'💢',n:'Thuốc cuồng nộ',d:'Đòn đúng kế tiếp gây x2 sát thương',price:70},
+ time:{e:'⏳',n:'Đồng hồ cát',d:'Thêm 10 giây cho câu đang trả lời',price:40},
+ swap:{e:'🔄',n:'Đổi câu',d:'Đổi sang câu khác, boss không được đánh',price:45},
+ luck:{e:'🍀',n:'Cỏ bốn lá',d:'Nhân đôi vàng trong rương nếu thắng trận này',price:90},
+ elixir:{e:'✨',n:'Tiên dược',d:'Hồi đầy máu',price:150}};
 const DMG={quiz:20,col:26,fill:36}, DLABEL={quiz:'Dễ',col:'Vừa',fill:'Khó'};
 const RPG0={gold:50,cleared:{},inv:{potion:2,shield:1,half:1,rage:0},hpLv:0,ge:{},gs:{},ib:{},iu:{}};
 st.rpg=Object.assign(JSON.parse(JSON.stringify(RPG0)),st.rpg||{});
@@ -104,7 +108,7 @@ function updB(){
   $('bossBar').style.width=(B.bossHp/c.hp*100)+'%';$('bossTxt').textContent=`${B.bossHp} / ${c.hp} HP`;
   $('meBar').style.width=(B.hp/B.max*100)+'%';$('meTxt').textContent=`${B.hp} / ${B.max} HP`;
   $('rageTag').classList.toggle('show',enr);$('bossE').classList.toggle('enraged',enr);
-  $('meStatus').textContent=(B.shield?'🛡️':'')+(B.rage?'💢':'');
+  $('meStatus').textContent=(B.shield?'🛡️':'')+(B.rage?'💢':'')+(B.luck?'🍀':'');
   $('bCombo').textContent=`🔥 ${B.combo}`;
   $('items').innerHTML=Object.entries(ITEMS).map(([k,v])=>`<button class="itm" data-k="${k}" ${st.rpg.inv[k]?'':'disabled'} title="${v.d}">${v.e} ${st.rpg.inv[k]}<small>${v.n}</small></button>`).join('');
 }
@@ -182,6 +186,10 @@ $('items').onclick=e=>{
   const b=e.target.closest('.itm');if(!b||!B||B.over)return;const k=b.dataset.k,inv=st.rpg.inv;if(!inv[k])return;
   if(k==='potion'){if(B.hp>=B.max){toast('Máu đang đầy rồi!');return}const h=Math.min(40,B.max-B.hp);B.hp+=h;if(SC)sceneHeal(h);else floatAt('+'+h,'var(--good)',56,$('meE').offsetTop-8)}
   if(k==='shield'){if(B.shield){toast('Khiên đang được kích hoạt rồi');return}B.shield=true}
+  if(k==='elixir'){if(B.hp>=B.max){toast('Máu đang đầy rồi!');return}const h=B.max-B.hp;B.hp=B.max;if(SC)sceneHeal(h);else floatAt('+'+h,'var(--good)',56,$('meE').offsetTop-8)}
+  if(k==='time'){if(B.answered){toast('Dùng khi đang trả lời câu hỏi nhé');return}B.tMax+=10000;toast('⏳ Thêm 10 giây!')}
+  if(k==='luck'){if(B.luck){toast('Cỏ bốn lá đang có tác dụng rồi 🍀');return}B.luck=true;toast('🍀 Thắng trận này sẽ được gấp đôi vàng!')}
+  if(k==='swap'){if(B.answered){toast('Dùng khi đang trả lời câu hỏi nhé');return}stopTimer();nextB();toast('🔄 Đã đổi sang câu khác')}
   if(k==='rage'){if(B.rage){toast('Cuồng nộ đang được kích hoạt rồi');return}B.rage=true}
   if(k==='half'){if(B.answered||B.halfUsed){toast('Dùng khi đang trả lời câu hỏi nhé');return}B.halfUsed=true;const q=B.q;
     if(q.options){shuffle([...document.querySelectorAll('#bOpts .opt')].filter(o=>o.dataset.v!==q.answer)).slice(0,2).forEach(o=>{o.classList.add('gone');o.disabled=true})}
@@ -207,13 +215,13 @@ function victory(){
 $('chest').onclick=()=>{
   const R=B.reward;if(!R||R.opened)return;R.opened=true;const r=st.rpg;
   $('chest').classList.add('open');$('chestHint').style.display='none';
-  const ar=!!B.c.arena,gold=ar?10+R.stars*5:25+B.i*4+R.stars*10+(R.first?30:0)+(B.c.boss?40:0);addGold(gold);
+  const ar=!!B.c.arena,gold=(ar?10+R.stars*5:25+B.i*4+R.stars*10+(R.first?30:0)+(B.c.boss?40:0))*(B.luck?2:1);addGold(gold);
   const got={};const n=ar?0:R.stars+(R.first?1:0); // arena: a little gold, no items
   if(R.first)got.potion=1;
-  for(let j=0;j<n-(R.first?1:0);j++){const x=Math.random();const k=x<.4?'potion':x<.65?'shield':x<.9?'half':'rage';got[k]=(got[k]||0)+1}
+  for(let j=0;j<n-(R.first?1:0);j++){const x=Math.random();const k=x<.36?'potion':x<.56?'shield':x<.76?'half':x<.86?'rage':x<.92?'time':x<.96?'swap':x<.985?'luck':'elixir';got[k]=(got[k]||0)+1}
   Object.entries(got).forEach(([k,c])=>addItem(k,c));save();
   setTimeout(()=>{$('chest').style.display='none';
-    $('rewards').innerHTML=`<div class="reward"><span class="e">💰</span>+${gold} vàng</div>`+
+    $('rewards').innerHTML=`<div class="reward"><span class="e">💰</span>+${gold} vàng${B.luck?' (🍀 x2)':''}</div>`+
       Object.entries(got).map(([k,c],j)=>`<div class="reward" style="animation-delay:${(j+1)*.15}s"><span class="e">${ITEMS[k].e}</span>${ITEMS[k].n} x${c}</div>`).join('');
     $('vActions').style.display='';confetti(50);beep('end')},450);
 };
