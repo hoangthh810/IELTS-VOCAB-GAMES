@@ -1,4 +1,4 @@
-# 🐱 Vocab Arena
+# 🐱 Vocab Arena / IELTS WEB
 
 Web game học từ vựng IELTS (mục tiêu **band 9.0**) cho người Việt, chủ đề quán cà phê mèo 🐾.
 
