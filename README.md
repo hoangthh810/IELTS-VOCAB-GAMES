@@ -24,7 +24,8 @@ Web game học từ vựng IELTS (mục tiêu **band 9.0**) cho người Việt,
 | 🎯 Nhiệm vụ hôm nay | 3 nhiệm vụ mỗi ngày, xong được thưởng vàng |
 | 📅 Ôn tập ngắt quãng | Ôn đúng lúc sắp quên, bằng câu hỏi hoặc flashcard |
 | ⚔️ Phiêu lưu đánh Boss | 20 màn, trả lời đúng để tấn công, nhận vàng và vật phẩm, trùm cuối Rồng IELTS 🐲 |
-| 🎀 Tủ đồ & nhân vật | Dùng vàng mua đồ và nhân vật mới: mèo, cún, thỏ, cáo, gấu trúc, rồng |
+| 🎀 Tủ đồ & nhân vật | Dùng vàng mua nhân vật (mèo, cún, thỏ, cáo, gấu trúc, rồng) và hơn 50 món đồ: mũ Viking, đồ phi hành gia, đàn guitar… |
+| 🏪 Cửa hàng vật phẩm | 10 vật phẩm dùng trong trận: bình máu, khiên, đồng hồ cát, đổi câu, cỏ bốn lá, sách thần (x2 XP), bùa băng giá… |
 | ⭐ Sổ tay từ vựng | Tự thêm từng từ kèm nghĩa, phiên âm IPA, từ đồng nghĩa, câu ví dụ; học bằng mọi trò chơi |
 | 📁 Bộ từ của riêng bạn | Dán từ Excel / Quizlet hoặc nhờ AI định dạng, tối đa 2000 từ |
 | 🎧 Nghe & viết | Nghe từ rồi gõ lại, chọn giọng Anh-Anh, Anh-Mỹ, Anh-Úc… |
