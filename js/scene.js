@@ -197,7 +197,7 @@ function drawHero(c,s){
 // fur: a main, b belly/muzzle, s stripes or patches, p second patch colour, pt: Siamese dark points, l: limb colour, shine: sparkles
 const FURS={ginger:{a:'#f59f4a',b:'#fde3c4',s:'#d9772b',tabby:1},grey:{a:'#9aa3ad',b:'#e9ecef',s:'#6b7480',tabby:1},black:{a:'#3a3337',b:'#55494f',s:'#2a2427'},
   white:{a:'#f7f3ef',b:'#ffffff',s:'#e2d8cd'},calico:{a:'#f7f3ef',b:'#ffffff',s:'#ec8f3c',p:'#3b3236'},siamese:{a:'#f1e4d1',b:'#faf3e8',s:'#5e4033',pt:1},
-  pink:{a:'#f783ac',b:'#ffe3ec',s:'#e64980'},gold:{a:'#fcc419',b:'#fff3bf',s:'#f08c00',shine:1}};
+  pink:{a:'#f783ac',b:'#ffe3ec',s:'#e64980'},blue:{a:'#74c0fc',b:'#e7f5ff',s:'#339af0',tabby:1},gold:{a:'#fcc419',b:'#fff3bf',s:'#f08c00',shine:1}};
 // characters share one body; they differ in ears, tail and face. fur = own palette (otherwise the chosen fur colour is used)
 const PETS={cat:{ears:'cat',tail:'cat',wh:1},dog:{ears:'flop',tail:'wag',nose:1},rabbit:{ears:'long',tail:'puff',wh:1},
   fox:{ears:'fox',tail:'bush',wh:1,fur:{a:'#f76707',b:'#fff4e6',s:'#2b2118'}},
@@ -272,7 +272,7 @@ const glint=(c,on)=>{if(on){c.shadowColor='#fde68a';c.shadowBlur=20}};
 const OUTFIT={
  pet:{cat:{n:'Mèo',e:'🐱',p:0},dog:{n:'Cún',e:'🐶',p:600},rabbit:{n:'Thỏ',e:'🐰',p:900},fox:{n:'Cáo',e:'🦊',p:1500},panda:{n:'Gấu trúc',e:'🐼',p:2500},dragon:{n:'Rồng',e:'🐲',p:6000}},
  fur:{ginger:{n:'Lông mướp',e:'🧡',p:0},grey:{n:'Lông xám',e:'🌫️',p:150},black:{n:'Lông mun',e:'🖤',p:150},white:{n:'Lông trắng',e:'🤍',p:150},calico:{n:'Lông tam thể',e:'🎨',p:300},siamese:{n:'Lông Xiêm',e:'🤎',p:300},
-  pink:{n:'Lông hồng',e:'🌸',p:450},gold:{n:'Lông vàng kim',e:'✨',p:2500}},
+  pink:{n:'Lông hồng',e:'🌸',p:450},blue:{n:'Lông xanh biển',e:'💙',p:450},gold:{n:'Lông vàng kim',e:'✨',p:2500}},
  hat:{
   cap:{n:'Mũ tốt nghiệp',e:'🎓',p:0,draw:(c,t)=>{c.fillStyle='#1f2937';rr(c,-15,-131,30,9,3);c.fill();c.beginPath();c.moveTo(-31,-131);c.lineTo(0,-142);c.lineTo(31,-131);c.lineTo(0,-121);c.closePath();c.fill();
     const tz=Math.sin(t*2.5)*.25;c.strokeStyle='#f59e0b';c.lineWidth=2;c.beginPath();c.moveTo(0,-131);c.lineTo(23,-130);c.lineTo(23+Math.sin(tz)*10,-114);c.stroke();ell(c,23+Math.sin(tz)*10,-112,3,4,'#f59e0b')}},
@@ -296,6 +296,10 @@ const OUTFIT={
   chef:{n:'Mũ đầu bếp',e:'🍳',p:300,draw:c=>{c.fillStyle='#f8f9fa';rr(c,-17,-134,34,15,3);c.fill();ell(c,-12,-140,11,10,'#fff');ell(c,2,-146,13,12,'#fff');ell(c,15,-140,11,10,'#fff');c.fillStyle='#dee2e6';c.fillRect(-17,-124,34,3)}},
   viking:{n:'Mũ Viking',e:'🪓',p:650,draw:c=>{c.fillStyle='#fff3bf';for(const s of[-1,1]){c.beginPath();c.moveTo(s*20,-128);c.quadraticCurveTo(s*38,-134,s*36,-156);c.quadraticCurveTo(s*30,-138,s*16,-134);c.closePath();c.fill()}
     c.fillStyle='#868e96';c.beginPath();c.arc(0,-122,23,Math.PI,0);c.closePath();c.fill();c.fillStyle='#adb5bd';rr(c,-25,-126,50,7,3);c.fill();c.fillRect(-1.5,-145,3,20)}},
+  cowboy:{n:'Mũ cao bồi',e:'🤠',p:350,draw:c=>{ell(c,0,-124,40,7,'#8d5524');c.fillStyle='#a0663a';c.beginPath();c.moveTo(-18,-124);c.quadraticCurveTo(-20,-150,-6,-148);c.lineTo(0,-142);c.lineTo(6,-148);c.quadraticCurveTo(20,-150,18,-124);c.closePath();c.fill();c.fillStyle='#5c3d2e';c.fillRect(-18,-131,36,5)}},
+  phones:{n:'Tai nghe',e:'🎧',p:220,draw:c=>{c.strokeStyle='#343a40';c.lineWidth=5;c.beginPath();c.arc(2,-104,30,Math.PI*1.05,Math.PI*1.95);c.stroke();for(const s of[-1,1]){ell(c,2+s*29,-100,7,11,'#e64980');ell(c,2+s*29,-100,4,7,'#343a40')}}},
+  unicorn:{n:'Sừng kỳ lân',e:'🦄',p:1200,draw:(c,t)=>{c.fillStyle='#fcc2d7';c.beginPath();c.moveTo(-6,-124);c.lineTo(4,-166);c.lineTo(12,-124);c.closePath();c.fill();c.strokeStyle='#f783ac';c.lineWidth=1.5;for(const y of[-134,-145,-155]){c.beginPath();c.moveTo(-4+(y+124)*-.2,y);c.lineTo(10-(y+124)*-.18,y+4);c.stroke()}
+    c.globalAlpha=.5+Math.sin(t*4)*.5;star(c,14,-160,4,'#fff');c.globalAlpha=1}},
   halo:{n:'Vầng hào quang',e:'😇',p:2500,draw:(c,t)=>{const y=-150+Math.sin(t*2)*3;c.save();c.shadowColor='#ffe066';c.shadowBlur=14;c.strokeStyle='#ffd43b';c.lineWidth=4;c.beginPath();c.ellipse(2,y,20,6,0,0,Math.PI*2);c.stroke();c.restore()}}},
  face:{
   round:{n:'Kính tròn',e:'👓',p:100,draw:c=>{c.strokeStyle='#2b2118';c.lineWidth=2.2;for(const ex of[-8,13]){c.beginPath();c.arc(ex,-104,8,0,Math.PI*2);c.stroke()}c.beginPath();c.moveTo(0,-105);c.lineTo(5,-105);c.moveTo(-16,-106);c.lineTo(-27,-109);c.stroke()}},
@@ -306,6 +310,9 @@ const OUTFIT={
   mask:{n:'Mặt nạ siêu anh hùng',e:'🦸',p:300,draw:c=>{c.fillStyle='#1c7ed6';rr(c,-22,-112,49,15,7);c.moveTo(-3,-104);c.ellipse(-8,-104,5,6,0,0,Math.PI*2);c.moveTo(18,-104);c.ellipse(13,-104,5,6,0,0,Math.PI*2);c.fill('evenodd')}},
   goggles:{n:'Kính bơi',e:'🥽',p:250,draw:c=>{c.strokeStyle='#e64980';c.lineWidth=3;c.beginPath();c.moveTo(-28,-106);c.lineTo(28,-106);c.stroke();
     for(const ex of[-8,13]){ell(c,ex,-104,8,7,'#e64980');ell(c,ex,-104,6,5,'rgba(116,192,252,.8)');ell(c,ex-2,-106,1.6,1.2,'#fff')}}},
+  nerd:{n:'Kính cận gọng đen',e:'🤓',p:120,draw:c=>{c.strokeStyle='#212529';c.lineWidth=3.2;for(const ex of[-8,13]){rr(c,ex-8,-111,16,13,3);c.stroke()}c.beginPath();c.moveTo(0,-106);c.lineTo(5,-106);c.stroke()}},
+  pilot:{n:'Kính phi công',e:'✈️',p:380,draw:c=>{c.strokeStyle='#f59f00';c.lineWidth=1.6;c.fillStyle='rgba(73,80,87,.85)';for(const ex of[-8,13]){c.beginPath();c.moveTo(ex-9,-110);c.lineTo(ex+8,-110);c.quadraticCurveTo(ex+8,-96,ex,-97);c.quadraticCurveTo(ex-9,-98,ex-9,-110);c.closePath();c.fill();c.stroke()}
+    c.beginPath();c.moveTo(-1,-109);c.lineTo(5,-109);c.stroke()}},
   monocle:{n:'Kính một mắt',e:'🧐',p:450,draw:c=>{c.strokeStyle='#f59f00';c.lineWidth=2.5;c.beginPath();c.arc(13,-104,8.5,0,Math.PI*2);c.stroke();c.lineWidth=1.2;c.beginPath();c.moveTo(19,-98);c.quadraticCurveTo(26,-88,21,-76);c.stroke()}},
   stars:{n:'Kính ngôi sao',e:'🌟',p:900,draw:(c,t)=>{c.globalAlpha=.88;for(const ex of[-8,13])star(c,ex,-104,10+Math.sin(t*3),'#fcc419');c.globalAlpha=1;c.strokeStyle='#f08c00';c.lineWidth=2;c.beginPath();c.moveTo(0,-105);c.lineTo(4,-105);c.stroke()}}},
  body:{
