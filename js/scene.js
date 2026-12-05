@@ -300,6 +300,10 @@ const OUTFIT={
   phones:{n:'Tai nghe',e:'🎧',p:220,draw:c=>{c.strokeStyle='#343a40';c.lineWidth=5;c.beginPath();c.arc(2,-104,30,Math.PI*1.05,Math.PI*1.95);c.stroke();for(const s of[-1,1]){ell(c,2+s*29,-100,7,11,'#e64980');ell(c,2+s*29,-100,4,7,'#343a40')}}},
   unicorn:{n:'Sừng kỳ lân',e:'🦄',p:1200,draw:(c,t)=>{c.fillStyle='#fcc2d7';c.beginPath();c.moveTo(-6,-124);c.lineTo(4,-166);c.lineTo(12,-124);c.closePath();c.fill();c.strokeStyle='#f783ac';c.lineWidth=1.5;for(const y of[-134,-145,-155]){c.beginPath();c.moveTo(-4+(y+124)*-.2,y);c.lineTo(10-(y+124)*-.18,y+4);c.stroke()}
     c.globalAlpha=.5+Math.sin(t*4)*.5;star(c,14,-160,4,'#fff');c.globalAlpha=1}},
+  pirate:{n:'Mũ hải tặc',e:'☠️',p:400,draw:c=>{c.fillStyle='#212529';c.beginPath();c.moveTo(-34,-122);c.quadraticCurveTo(-24,-150,0,-148);c.quadraticCurveTo(24,-150,36,-122);c.quadraticCurveTo(0,-130,-34,-122);c.fill();
+    ell(c,1,-136,6,5,'#f8f9fa');c.strokeStyle='#f8f9fa';c.lineWidth=2;c.beginPath();c.moveTo(-6,-128);c.lineTo(8,-138);c.moveTo(-6,-138);c.lineTo(8,-128);c.stroke();ell(c,-1,-137,1.3,1.3,'#212529');ell(c,3,-137,1.3,1.3,'#212529')}},
+  frog:{n:'Mũ ếch',e:'🐸',p:260,draw:c=>{c.fillStyle='#51cf66';c.beginPath();c.arc(0,-118,26,Math.PI,0);c.closePath();c.fill();for(const s of[-1,1]){ell(c,s*14,-140,9,9,'#51cf66');ell(c,s*14,-141,5.5,5.5,'#fff');ell(c,s*14+1,-140,3,3,'#212529')}
+    c.strokeStyle='#2b8a3e';c.lineWidth=1.6;c.beginPath();c.arc(1,-126,6,.2,Math.PI-.2);c.stroke()}},
   halo:{n:'Vầng hào quang',e:'😇',p:2500,draw:(c,t)=>{const y=-150+Math.sin(t*2)*3;c.save();c.shadowColor='#ffe066';c.shadowBlur=14;c.strokeStyle='#ffd43b';c.lineWidth=4;c.beginPath();c.ellipse(2,y,20,6,0,0,Math.PI*2);c.stroke();c.restore()}}},
  face:{
   round:{n:'Kính tròn',e:'👓',p:100,draw:c=>{c.strokeStyle='#2b2118';c.lineWidth=2.2;for(const ex of[-8,13]){c.beginPath();c.arc(ex,-104,8,0,Math.PI*2);c.stroke()}c.beginPath();c.moveTo(0,-105);c.lineTo(5,-105);c.moveTo(-16,-106);c.lineTo(-27,-109);c.stroke()}},
@@ -313,6 +317,7 @@ const OUTFIT={
   nerd:{n:'Kính cận gọng đen',e:'🤓',p:120,draw:c=>{c.strokeStyle='#212529';c.lineWidth=3.2;for(const ex of[-8,13]){rr(c,ex-8,-111,16,13,3);c.stroke()}c.beginPath();c.moveTo(0,-106);c.lineTo(5,-106);c.stroke()}},
   pilot:{n:'Kính phi công',e:'✈️',p:380,draw:c=>{c.strokeStyle='#f59f00';c.lineWidth=1.6;c.fillStyle='rgba(73,80,87,.85)';for(const ex of[-8,13]){c.beginPath();c.moveTo(ex-9,-110);c.lineTo(ex+8,-110);c.quadraticCurveTo(ex+8,-96,ex,-97);c.quadraticCurveTo(ex-9,-98,ex-9,-110);c.closePath();c.fill();c.stroke()}
     c.beginPath();c.moveTo(-1,-109);c.lineTo(5,-109);c.stroke()}},
+  stache:{n:'Ria mép quý ông',e:'🎭',p:150,draw:c=>{c.fillStyle='#3b2f2f';for(const s of[-1,1]){c.beginPath();c.moveTo(4,-89);c.quadraticCurveTo(4+s*8,-93,4+s*15,-88);c.quadraticCurveTo(4+s*18,-85,4+s*20,-89);c.quadraticCurveTo(4+s*16,-81,4+s*8,-85);c.quadraticCurveTo(4+s*3,-85,4,-87);c.fill()}}},
   monocle:{n:'Kính một mắt',e:'🧐',p:450,draw:c=>{c.strokeStyle='#f59f00';c.lineWidth=2.5;c.beginPath();c.arc(13,-104,8.5,0,Math.PI*2);c.stroke();c.lineWidth=1.2;c.beginPath();c.moveTo(19,-98);c.quadraticCurveTo(26,-88,21,-76);c.stroke()}},
   stars:{n:'Kính ngôi sao',e:'🌟',p:900,draw:(c,t)=>{c.globalAlpha=.88;for(const ex of[-8,13])star(c,ex,-104,10+Math.sin(t*3),'#fcc419');c.globalAlpha=1;c.strokeStyle='#f08c00';c.lineWidth=2;c.beginPath();c.moveTo(0,-105);c.lineTo(4,-105);c.stroke()}}},
  body:{
