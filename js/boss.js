@@ -33,7 +33,9 @@ const ITEMS={
  xp2:{e:'📚',n:'Sách thần',d:'Nhân đôi XP mỗi câu đúng trong trận này',price:80},
  ice:{e:'❄️',n:'Bùa băng giá',d:'Đóng băng boss: 2 lần sai tiếp theo boss không đánh lại',price:85},
  magnet:{e:'🧲',n:'Nam châm vàng',d:'Mỗi câu đúng trong trận này được thêm 5 vàng',price:75},
- leech:{e:'🦇',n:'Dơi hút máu',d:'Mỗi câu đúng trong trận này hồi 8 HP',price:95}};
+ leech:{e:'🦇',n:'Dơi hút máu',d:'Mỗi câu đúng trong trận này hồi 8 HP',price:95},
+ bomb:{e:'💣',n:'Bom phép',d:'Gây ngay 40 sát thương cho boss (boss còn ít nhất 1 HP)',price:110},
+ revive:{e:'💖',n:'Bùa hồi sinh',d:'Khi gục ngã trong trận này, sống lại với một nửa máu (1 lần)',price:180}};
 const DMG={quiz:20,col:26,fill:36}, DLABEL={quiz:'Dễ',col:'Vừa',fill:'Khó'};
 const RPG0={gold:50,cleared:{},inv:{potion:2,shield:1,half:1,rage:0},hpLv:0,ge:{},gs:{},ib:{},iu:{}};
 st.rpg=Object.assign(JSON.parse(JSON.stringify(RPG0)),st.rpg||{});
@@ -112,7 +114,7 @@ function updB(){
   $('bossBar').style.width=(B.bossHp/c.hp*100)+'%';$('bossTxt').textContent=`${B.bossHp} / ${c.hp} HP`;
   $('meBar').style.width=(B.hp/B.max*100)+'%';$('meTxt').textContent=`${B.hp} / ${B.max} HP`;
   $('rageTag').classList.toggle('show',enr);$('bossE').classList.toggle('enraged',enr);
-  $('meStatus').textContent=(B.shield?'🛡️':'')+(B.rage?'💢':'')+(B.luck?'🍀':'')+(B.xp2?'📚':'')+(B.magnet?'🧲':'')+(B.leech?'🦇':'')+(B.ice?'❄️'+B.ice:'');
+  $('meStatus').textContent=(B.shield?'🛡️':'')+(B.rage?'💢':'')+(B.luck?'🍀':'')+(B.xp2?'📚':'')+(B.magnet?'🧲':'')+(B.leech?'🦇':'')+(B.revive?'💖':'')+(B.ice?'❄️'+B.ice:'');
   $('bCombo').textContent=`🔥 ${B.combo}`;
   $('items').innerHTML=Object.entries(ITEMS).map(([k,v])=>`<button class="itm" data-k="${k}" ${st.rpg.inv[k]?'':'disabled'} title="${v.d}">${v.e} ${st.rpg.inv[k]}<small>${v.n}</small></button>`).join('');
 }
@@ -174,6 +176,7 @@ function answerB(v,el,timeout){
     line=bossAttack();
     title=timeout?'⏰ Hết giờ!':(v?'❌ Sai rồi!':'🤷 Bỏ qua');
   }
+  if(B.hp<=0&&B.revive){B.revive=false;B.hp=Math.round(B.max/2);line+=(line?'<br>':'')+`💖 Bùa hồi sinh! Bạn sống lại với ${B.hp} HP`;if(SC)sceneHeal(B.hp)}
   save();updB();xpBadges();
   $('bFbT').textContent=title;
   $('bFbA').innerHTML=(line?line+'<br>':'')+(ok?'':`Đáp án đúng: <b>${esc(q.type==='col'?q.it.term:q.answer)}</b>`);
@@ -195,6 +198,8 @@ $('items').onclick=e=>{
   if(k==='shield'){if(B.shield){toast('Khiên đang được kích hoạt rồi');return}B.shield=true}
   if(k==='elixir'){if(B.hp>=B.max){toast('Máu đang đầy rồi!');return}const h=B.max-B.hp;B.hp=B.max;if(SC)sceneHeal(h);else floatAt('+'+h,'var(--good)',56,$('meE').offsetTop-8)}
   if(k==='time'){if(B.answered){toast('Dùng khi đang trả lời câu hỏi nhé');return}B.tMax+=10000;toast('⏳ Thêm 10 giây!')}
+  if(k==='bomb'){if(B.bossHp<=1){toast('Boss chỉ còn 1 HP, trả lời đúng để hạ gục nhé!');return}const d=Math.min(40,B.bossHp-1);B.bossHp-=d;if(SC)sceneHeroAttack('BOOM',d,2);else floatAt('-'+d+' 💣','var(--bad)',90,10);toast(`💣 Bùm! Boss mất ${d} HP`)}
+  if(k==='revive'){if(B.revive){toast('Bùa hồi sinh đang được kích hoạt rồi 💖');return}B.revive=true;toast('💖 Nếu gục ngã, bạn sẽ sống lại một lần!')}
   if(k==='magnet'){if(B.magnet){toast('Nam châm vàng đang có tác dụng rồi 🧲');return}B.magnet=true;toast('🧲 Mỗi câu đúng trận này +5 vàng!')}
   if(k==='leech'){if(B.leech){toast('Dơi hút máu đang có tác dụng rồi 🦇');return}B.leech=true;toast('🦇 Mỗi câu đúng trận này hồi 8 HP!')}
   if(k==='xp2'){if(B.xp2){toast('Sách thần đang có tác dụng rồi 📚');return}B.xp2=true;toast('📚 Mỗi câu đúng trận này được +20 XP!')}
@@ -229,7 +234,7 @@ $('chest').onclick=()=>{
   const ar=!!B.c.arena,gold=(ar?10+R.stars*5:25+B.i*4+R.stars*10+(R.first?30:0)+(B.c.boss?40:0))*(B.luck?2:1);addGold(gold);
   const got={};const n=ar?0:R.stars+(R.first?1:0); // arena: a little gold, no items
   if(R.first)got.potion=1;
-  for(let j=0;j<n-(R.first?1:0);j++){const x=Math.random();const k=x<.36?'potion':x<.56?'shield':x<.76?'half':x<.86?'rage':x<.92?'time':x<.95?'swap':x<.97?'luck':x<.976?'xp2':x<.982?'ice':x<.988?'magnet':x<.994?'leech':'elixir';got[k]=(got[k]||0)+1}
+  for(let j=0;j<n-(R.first?1:0);j++){const x=Math.random();const k=x<.36?'potion':x<.56?'shield':x<.76?'half':x<.86?'rage':x<.92?'time':x<.95?'swap':x<.97?'luck':x<.976?'xp2':x<.982?'ice':x<.988?'magnet':x<.991?'leech':x<.995?'bomb':x<.997?'revive':'elixir';got[k]=(got[k]||0)+1}
   Object.entries(got).forEach(([k,c])=>addItem(k,c));save();
   setTimeout(()=>{$('chest').style.display='none';
     $('rewards').innerHTML=`<div class="reward"><span class="e">💰</span>+${gold} vàng${B.luck?' (🍀 x2)':''}</div>`+
