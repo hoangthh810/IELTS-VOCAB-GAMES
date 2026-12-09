@@ -304,6 +304,8 @@ const OUTFIT={
     ell(c,1,-136,6,5,'#f8f9fa');c.strokeStyle='#f8f9fa';c.lineWidth=2;c.beginPath();c.moveTo(-6,-128);c.lineTo(8,-138);c.moveTo(-6,-138);c.lineTo(8,-128);c.stroke();ell(c,-1,-137,1.3,1.3,'#212529');ell(c,3,-137,1.3,1.3,'#212529')}},
   frog:{n:'Mũ ếch',e:'🐸',p:260,draw:c=>{c.fillStyle='#51cf66';c.beginPath();c.arc(0,-118,26,Math.PI,0);c.closePath();c.fill();for(const s of[-1,1]){ell(c,s*14,-140,9,9,'#51cf66');ell(c,s*14,-141,5.5,5.5,'#fff');ell(c,s*14+1,-140,3,3,'#212529')}
     c.strokeStyle='#2b8a3e';c.lineWidth=1.6;c.beginPath();c.arc(1,-126,6,.2,Math.PI-.2);c.stroke()}},
+  sombrero:{n:'Mũ sombrero',e:'🌵',p:300,draw:c=>{ell(c,0,-123,44,8,'#e9b949');c.fillStyle='#d4a017';c.beginPath();c.moveTo(-16,-124);c.quadraticCurveTo(-14,-156,0,-156);c.quadraticCurveTo(14,-156,16,-124);c.closePath();c.fill();
+    c.fillStyle='#e03131';c.fillRect(-16,-132,32,4);for(const x of[-34,-20,20,34])ell(c,x,-123,3,2,'#2f9e44')}},
   halo:{n:'Vầng hào quang',e:'😇',p:2500,draw:(c,t)=>{const y=-150+Math.sin(t*2)*3;c.save();c.shadowColor='#ffe066';c.shadowBlur=14;c.strokeStyle='#ffd43b';c.lineWidth=4;c.beginPath();c.ellipse(2,y,20,6,0,0,Math.PI*2);c.stroke();c.restore()}}},
  face:{
   round:{n:'Kính tròn',e:'👓',p:100,draw:c=>{c.strokeStyle='#2b2118';c.lineWidth=2.2;for(const ex of[-8,13]){c.beginPath();c.arc(ex,-104,8,0,Math.PI*2);c.stroke()}c.beginPath();c.moveTo(0,-105);c.lineTo(5,-105);c.moveTo(-16,-106);c.lineTo(-27,-109);c.stroke()}},
@@ -318,6 +320,7 @@ const OUTFIT={
   pilot:{n:'Kính phi công',e:'✈️',p:380,draw:c=>{c.strokeStyle='#f59f00';c.lineWidth=1.6;c.fillStyle='rgba(73,80,87,.85)';for(const ex of[-8,13]){c.beginPath();c.moveTo(ex-9,-110);c.lineTo(ex+8,-110);c.quadraticCurveTo(ex+8,-96,ex,-97);c.quadraticCurveTo(ex-9,-98,ex-9,-110);c.closePath();c.fill();c.stroke()}
     c.beginPath();c.moveTo(-1,-109);c.lineTo(5,-109);c.stroke()}},
   stache:{n:'Ria mép quý ông',e:'🎭',p:150,draw:c=>{c.fillStyle='#3b2f2f';for(const s of[-1,1]){c.beginPath();c.moveTo(4,-89);c.quadraticCurveTo(4+s*8,-93,4+s*15,-88);c.quadraticCurveTo(4+s*18,-85,4+s*20,-89);c.quadraticCurveTo(4+s*16,-81,4+s*8,-85);c.quadraticCurveTo(4+s*3,-85,4,-87);c.fill()}}},
+  clown:{n:'Mũi hề',e:'🤡',p:120,draw:c=>{ell(c,4,-95,6,6,'#e03131');ell(c,2,-97,1.8,1.4,'rgba(255,255,255,.7)')}},
   monocle:{n:'Kính một mắt',e:'🧐',p:450,draw:c=>{c.strokeStyle='#f59f00';c.lineWidth=2.5;c.beginPath();c.arc(13,-104,8.5,0,Math.PI*2);c.stroke();c.lineWidth=1.2;c.beginPath();c.moveTo(19,-98);c.quadraticCurveTo(26,-88,21,-76);c.stroke()}},
   stars:{n:'Kính ngôi sao',e:'🌟',p:900,draw:(c,t)=>{c.globalAlpha=.88;for(const ex of[-8,13])star(c,ex,-104,10+Math.sin(t*3),'#fcc419');c.globalAlpha=1;c.strokeStyle='#f08c00';c.lineWidth=2;c.beginPath();c.moveTo(0,-105);c.lineTo(4,-105);c.stroke()}}},
  body:{
@@ -378,6 +381,8 @@ const OUTFIT={
   lens:{n:'Kính lúp',e:'🔍',p:280,draw:(c,on)=>{c.fillStyle='#8d5524';rr(c,-2,-3,30,6,3);c.fill();c.strokeStyle='#868e96';c.lineWidth=4;c.beginPath();c.arc(42,0,13,0,Math.PI*2);c.stroke();
     ell(c,42,0,11,11,'rgba(165,216,255,.55)');ell(c,38,-4,3,2,'rgba(255,255,255,.8)');glint(c,on)}},
   mic:{n:'Micro',e:'🎤',p:260,draw:(c,on)=>{c.fillStyle='#343a40';rr(c,-2,-3.5,32,7,3);c.fill();ell(c,38,0,10,10,'#adb5bd');c.strokeStyle='#868e96';c.lineWidth=1;for(const d of[-5,0,5]){c.beginPath();c.moveTo(38+d,-9);c.lineTo(38+d,9);c.stroke()}glint(c,on)}},
+  sword:{n:'Kiếm gỗ',e:'⚔️',p:180,draw:(c,on)=>{c.fillStyle='#8d5524';rr(c,-2,-3,12,6,2);c.fill();c.fillStyle='#5c3d2e';c.fillRect(10,-8,4,16);c.fillStyle='#d9a066';c.beginPath();c.moveTo(14,-4);c.lineTo(52,-4);c.lineTo(60,0);c.lineTo(52,4);c.lineTo(14,4);c.closePath();c.fill();
+    c.strokeStyle='#b07d48';c.lineWidth=1;c.beginPath();c.moveTo(16,0);c.lineTo(54,0);c.stroke();glint(c,on)}},
   book:{n:'Sách phép',e:'📕',p:450,draw:(c,on)=>{c.save();c.translate(18,0);c.rotate(1.2);c.fillStyle='#7048e8';rr(c,-16,-11,32,22,3);c.fill();c.fillStyle='#fff';rr(c,-14,-9,13,18,2);c.fill();rr(c,1,-9,13,18,2);c.fill();glint(c,on);star(c,0,-16,on?8:5,'#ffd43b');c.restore()}},
   saber:{n:'Kiếm ánh sáng',e:'🗡️',p:1100,draw:(c,on)=>{c.fillStyle='#868e96';rr(c,-2,-3.5,16,7,2);c.fill();c.save();c.shadowColor='#4dabf7';c.shadowBlur=on?24:12;c.fillStyle='#d0ebff';rr(c,14,-2.5,52,5,2.5);c.fill();c.restore()}},
   trident:{n:'Đinh ba thần biển',e:'🔱',p:2200,draw:(c,on)=>{c.fillStyle='#f59f00';rr(c,-4,-2,58,4,2);c.fill();c.fillRect(52,-10,3,20);glint(c,on);c.fillStyle='#ffd43b';
