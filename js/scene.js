@@ -306,6 +306,8 @@ const OUTFIT={
     c.strokeStyle='#2b8a3e';c.lineWidth=1.6;c.beginPath();c.arc(1,-126,6,.2,Math.PI-.2);c.stroke()}},
   sombrero:{n:'Mũ sombrero',e:'🌵',p:300,draw:c=>{ell(c,0,-123,44,8,'#e9b949');c.fillStyle='#d4a017';c.beginPath();c.moveTo(-16,-124);c.quadraticCurveTo(-14,-156,0,-156);c.quadraticCurveTo(14,-156,16,-124);c.closePath();c.fill();
     c.fillStyle='#e03131';c.fillRect(-16,-132,32,4);for(const x of[-34,-20,20,34])ell(c,x,-123,3,2,'#2f9e44')}},
+  laurel:{n:'Vòng nguyệt quế',e:'🌿',p:800,draw:c=>{for(const s of[-1,1])for(let j=0;j<6;j++){const a=Math.PI*(1.5+s*(.12+j*.11)),x=Math.cos(a)*27,y=-106+Math.sin(a)*24;ell(c,x,y,5,2.6,'#40c057',a+Math.PI/2*s);ell(c,x,y,2.5,1.2,'#8ce99a',a+Math.PI/2*s)}
+    ell(c,2,-131,3,3,'#fcc419')}},
   halo:{n:'Vầng hào quang',e:'😇',p:2500,draw:(c,t)=>{const y=-150+Math.sin(t*2)*3;c.save();c.shadowColor='#ffe066';c.shadowBlur=14;c.strokeStyle='#ffd43b';c.lineWidth=4;c.beginPath();c.ellipse(2,y,20,6,0,0,Math.PI*2);c.stroke();c.restore()}}},
  face:{
   round:{n:'Kính tròn',e:'👓',p:100,draw:c=>{c.strokeStyle='#2b2118';c.lineWidth=2.2;for(const ex of[-8,13]){c.beginPath();c.arc(ex,-104,8,0,Math.PI*2);c.stroke()}c.beginPath();c.moveTo(0,-105);c.lineTo(5,-105);c.moveTo(-16,-106);c.lineTo(-27,-109);c.stroke()}},
@@ -321,6 +323,7 @@ const OUTFIT={
     c.beginPath();c.moveTo(-1,-109);c.lineTo(5,-109);c.stroke()}},
   stache:{n:'Ria mép quý ông',e:'🎭',p:150,draw:c=>{c.fillStyle='#3b2f2f';for(const s of[-1,1]){c.beginPath();c.moveTo(4,-89);c.quadraticCurveTo(4+s*8,-93,4+s*15,-88);c.quadraticCurveTo(4+s*18,-85,4+s*20,-89);c.quadraticCurveTo(4+s*16,-81,4+s*8,-85);c.quadraticCurveTo(4+s*3,-85,4,-87);c.fill()}}},
   clown:{n:'Mũi hề',e:'🤡',p:120,draw:c=>{ell(c,4,-95,6,6,'#e03131');ell(c,2,-97,1.8,1.4,'rgba(255,255,255,.7)')}},
+  bandaid:{n:'Băng cá nhân',e:'🩹',p:90,draw:c=>{c.save();c.translate(16,-93);c.rotate(-.5);c.fillStyle='#f3d9b1';rr(c,-9,-3.5,18,7,3);c.fill();c.fillStyle='#e0b98a';c.fillRect(-3,-3.5,6,7);c.restore()}},
   monocle:{n:'Kính một mắt',e:'🧐',p:450,draw:c=>{c.strokeStyle='#f59f00';c.lineWidth=2.5;c.beginPath();c.arc(13,-104,8.5,0,Math.PI*2);c.stroke();c.lineWidth=1.2;c.beginPath();c.moveTo(19,-98);c.quadraticCurveTo(26,-88,21,-76);c.stroke()}},
   stars:{n:'Kính ngôi sao',e:'🌟',p:900,draw:(c,t)=>{c.globalAlpha=.88;for(const ex of[-8,13])star(c,ex,-104,10+Math.sin(t*3),'#fcc419');c.globalAlpha=1;c.strokeStyle='#f08c00';c.lineWidth=2;c.beginPath();c.moveTo(0,-105);c.lineTo(4,-105);c.stroke()}}},
  body:{
@@ -371,6 +374,8 @@ const OUTFIT={
   tie:{n:'Cà vạt',e:'👔',p:110,draw:c=>{c.fillStyle='#1c7ed6';c.beginPath();c.moveTo(-1,-74);c.lineTo(7,-74);c.lineTo(5,-69);c.lineTo(-1,-69);c.closePath();c.fill();c.beginPath();c.moveTo(-1,-69);c.lineTo(5,-69);c.lineTo(9,-44);c.lineTo(2,-38);c.lineTo(-5,-44);c.closePath();c.fill();
     c.strokeStyle='#a5d8ff';c.lineWidth=1.5;for(const y of[-62,-54,-46]){c.beginPath();c.moveTo(-3,y);c.lineTo(7,y-4);c.stroke()}}},
   steth:{n:'Ống nghe',e:'🩺',p:350,draw:c=>{c.strokeStyle='#495057';c.lineWidth=2.5;c.beginPath();c.arc(2,-96,25,Math.PI*.3,Math.PI*.7);c.stroke();c.beginPath();c.moveTo(-6,-73);c.quadraticCurveTo(-14,-50,-2,-44);c.stroke();ell(c,-2,-42,4.5,4.5,'#adb5bd');ell(c,-2,-42,2.2,2.2,'#868e96')}},
+  badge:{n:'Thẻ dự thi IELTS',e:'🎫',p:130,draw:c=>{c.strokeStyle='#e64980';c.lineWidth=2.5;c.beginPath();c.moveTo(-10,-74);c.lineTo(0,-50);c.lineTo(12,-74);c.stroke();c.fillStyle='#fff';rr(c,-9,-52,20,16,3);c.fill();
+    c.strokeStyle='#adb5bd';c.lineWidth=1;rr(c,-9,-52,20,16,3);c.stroke();c.fillStyle='#e64980';c.font=`900 8px ${FONT}`;c.textAlign='center';c.fillText('9.0',1,-41)}},
   medal:{n:'Huy chương vàng',e:'🥇',p:300,draw:c=>{c.fillStyle='#1c7ed6';c.beginPath();c.moveTo(-8,-76);c.lineTo(0,-62);c.lineTo(6,-62);c.lineTo(14,-76);c.lineTo(8,-76);c.lineTo(3,-66);c.lineTo(-2,-76);c.closePath();c.fill();ell(c,3,-57,6.5,6.5,'#fcc419');star(c,3,-57,3.5,'#fff3bf')}},
   pearl:{n:'Vòng ngọc trai',e:'📿',p:600,draw:c=>{for(let j=0;j<=10;j++){const a=Math.PI*(.3+j*.04);ell(c,2+Math.cos(a)*25,-96+Math.sin(a)*25,2.6,2.6,'#f8f9fa')}}},
   diamond:{n:'Dây chuyền kim cương',e:'💎',p:1800,draw:(c,t)=>{c.strokeStyle='#fcc419';c.lineWidth=1.5;c.beginPath();c.arc(2,-96,25,Math.PI*.33,Math.PI*.67);c.stroke();
@@ -395,6 +400,8 @@ const OUTFIT={
   mic:{n:'Micro',e:'🎤',p:260,draw:(c,on)=>{c.fillStyle='#343a40';rr(c,-2,-3.5,32,7,3);c.fill();ell(c,38,0,10,10,'#adb5bd');c.strokeStyle='#868e96';c.lineWidth=1;for(const d of[-5,0,5]){c.beginPath();c.moveTo(38+d,-9);c.lineTo(38+d,9);c.stroke()}glint(c,on)}},
   sword:{n:'Kiếm gỗ',e:'⚔️',p:180,draw:(c,on)=>{c.fillStyle='#8d5524';rr(c,-2,-3,12,6,2);c.fill();c.fillStyle='#5c3d2e';c.fillRect(10,-8,4,16);c.fillStyle='#d9a066';c.beginPath();c.moveTo(14,-4);c.lineTo(52,-4);c.lineTo(60,0);c.lineTo(52,4);c.lineTo(14,4);c.closePath();c.fill();
     c.strokeStyle='#b07d48';c.lineWidth=1;c.beginPath();c.moveTo(16,0);c.lineTo(54,0);c.stroke();glint(c,on)}},
+  balloon:{n:'Bóng bay',e:'🎈',p:160,draw:(c,on,t)=>{c.strokeStyle='#868e96';c.lineWidth=1.2;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(24,-6,40,-2);c.stroke();ell(c,52,-2,13,15,'#ff6b6b');ell(c,47,-7,3,4,'rgba(255,255,255,.6)');
+    c.fillStyle='#ff6b6b';c.beginPath();c.moveTo(39,-2);c.lineTo(36,-6);c.lineTo(36,2);c.closePath();c.fill();glint(c,on)}},
   book:{n:'Sách phép',e:'📕',p:450,draw:(c,on)=>{c.save();c.translate(18,0);c.rotate(1.2);c.fillStyle='#7048e8';rr(c,-16,-11,32,22,3);c.fill();c.fillStyle='#fff';rr(c,-14,-9,13,18,2);c.fill();rr(c,1,-9,13,18,2);c.fill();glint(c,on);star(c,0,-16,on?8:5,'#ffd43b');c.restore()}},
   saber:{n:'Kiếm ánh sáng',e:'🗡️',p:1100,draw:(c,on)=>{c.fillStyle='#868e96';rr(c,-2,-3.5,16,7,2);c.fill();c.save();c.shadowColor='#4dabf7';c.shadowBlur=on?24:12;c.fillStyle='#d0ebff';rr(c,14,-2.5,52,5,2.5);c.fill();c.restore()}},
   trident:{n:'Đinh ba thần biển',e:'🔱',p:2200,draw:(c,on)=>{c.fillStyle='#f59f00';rr(c,-4,-2,58,4,2);c.fill();c.fillRect(52,-10,3,20);glint(c,on);c.fillStyle='#ffd43b';
